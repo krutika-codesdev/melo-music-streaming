@@ -15,11 +15,13 @@ export default function Player({ currentSong, onNext, onPrevious }) {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.8);
   const [isMuted, setIsMuted] = useState(false);
+  const [audioError, setAudioError] = useState("");
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !currentSong) return;
 
+    setAudioError("");
     audio.src = currentSong.audio;
     audio.load();
     setCurrentTime(0);
@@ -41,15 +43,25 @@ export default function Player({ currentSong, onNext, onPrevious }) {
     audio.muted = isMuted;
   }, [volume, isMuted]);
 
+  const handleAudioError = () => {
+    setIsPlaying(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setAudioError("Audio unavailable");
+  };
+
   const handlePlayPause = () => {
     const audio = audioRef.current;
-    if (!audio || !currentSong) return;
+    if (!audio || !currentSong || audioError) return;
 
     if (audio.paused) {
       audio
         .play()
         .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+        .catch(() => {
+          setIsPlaying(false);
+          setAudioError("Audio unavailable");
+        });
     } else {
       audio.pause();
       setIsPlaying(false);
@@ -77,7 +89,11 @@ export default function Player({ currentSong, onNext, onPrevious }) {
       <audio
         ref={audioRef}
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
-        onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
+        onLoadedMetadata={() => {
+          setAudioError("");
+          setDuration(audioRef.current?.duration || 0);
+        }}
+        onError={handleAudioError}
         onEnded={() => onNext?.()}
       />
 
@@ -91,7 +107,9 @@ export default function Player({ currentSong, onNext, onPrevious }) {
             />
             <div className="player-meta">
               <div className="player-title">{currentSong.title}</div>
-              <div className="player-artist">{currentSong.artist}</div>
+              <div className="player-artist">
+                {audioError || currentSong.artist}
+              </div>
             </div>
           </>
         ) : (
@@ -117,7 +135,7 @@ export default function Player({ currentSong, onNext, onPrevious }) {
             type="button"
             className="player-play-btn"
             onClick={handlePlayPause}
-            disabled={!currentSong}
+            disabled={!currentSong || Boolean(audioError)}
             aria-label={isPlaying ? "Pause" : "Play"}
           >
             {isPlaying ? "⏸" : "▶"}
@@ -143,7 +161,7 @@ export default function Player({ currentSong, onNext, onPrevious }) {
             step="0.1"
             value={Math.min(currentTime, duration || 0)}
             onChange={handleSeek}
-            disabled={!currentSong || !duration}
+            disabled={!currentSong || !duration || Boolean(audioError)}
             aria-label="Seek progress"
           />
           <span className="player-time">{formatTime(duration)}</span>

@@ -139,3 +139,56 @@
 .player-vol-slider {
   width: 90px;
 }
+
+@media (max-width: 768px) {
+  .player-bar {
+    height: auto;
+    min-height: 88px;
+    padding: 10px 14px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "track volume"
+      "center center";
+    gap: 8px 12px;
+  }
+
+  .player-track {
+    grid-area: track;
+  }
+
+  .player-volume {
+    grid-area: volume;
+  }
+
+  .player-center {
+    grid-area: center;
+    width: 100%;
+  }
+
+  .player-cover {
+    width: 46px;
+    height: 46px;
+  }
+
+  .player-vol-slider {
+    width: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .player-bar {
+    padding: 10px 12px;
+  }
+
+  .player-controls {
+    gap: 12px;
+  }
+
+  .player-progress {
+    gap: 6px;
+  }
+
+  .player-vol-slider {
+    width: 56px;
+  }
+}
