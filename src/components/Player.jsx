@@ -1,0 +1,1 @@
+export default function Player() { return <footer>Music Player</footer>; }
