@@ -3,7 +3,7 @@ import "./Sidebar.css";
 const NAV_ITEMS = [
   { id: "home", label: "Home", icon: "⌂" },
   { id: "search", label: "Search", icon: "⌕" },
-  { id: "playlists", label: "Playlists", icon: "♫" },
+  { id: "playlist", label: "Playlists", icon: "♫" },
 ];
 
 function Sidebar({ activePage = "home", onNavigate }) {
