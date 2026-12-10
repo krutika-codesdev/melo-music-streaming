@@ -1,39 +1,37 @@
 import "./Sidebar.css";
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "search", label: "Search" },
-  { id: "library", label: "Your Library" },
-  { id: "playlist", label: "Playlists" },
+  { id: "home", label: "Home", icon: "⌂" },
+  { id: "search", label: "Search", icon: "⌕" },
+  { id: "playlists", label: "Playlists", icon: "♫" },
 ];
 
-function Sidebar({ activePage, onNavigate }) {
+function Sidebar({ activePage = "home", onNavigate }) {
   return (
     <aside className="sidebar" aria-label="Primary navigation">
       <div className="sidebar-brand">
-        <span className="sidebar-logo-dot" aria-hidden="true" />
-        <span className="sidebar-brand-text">Melo</span>
+        <span className="brand-dot" aria-hidden="true" />
+        <span className="brand-name">Melo</span>
       </div>
 
       <nav className="sidebar-nav">
-        <ul className="sidebar-nav-list">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activePage === item.id;
-
-            return (
-              <li key={item.id} className="sidebar-nav-item">
-                <button
-                  type="button"
-                  className={`sidebar-nav-btn ${isActive ? "is-active" : ""}`}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => onNavigate?.(item.id)}
-                >
-                  <span>{item.label}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {NAV_ITEMS.map((item) => {
+          const isActive = activePage === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`sidebar-link ${isActive ? "active" : ""}`}
+              onClick={() => onNavigate && onNavigate(item.id)}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <span className="sidebar-icon" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span className="sidebar-label">{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
     </aside>
   );
