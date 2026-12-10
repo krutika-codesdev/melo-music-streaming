@@ -1,0 +1,175 @@
+.search-page {
+  width: 100%;
+  color: #ffffff;
+}
+
+.search-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.search-header p {
+  color: #a7a7a7;
+  margin-bottom: 28px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #242424;
+  border: 1px solid #383838;
+  border-radius: 30px;
+  padding: 0 18px;
+  max-width: 650px;
+  height: 52px;
+  transition: border-color 0.2s;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: #1db954;
+}
+
+.search-icon {
+  font-size: 1.5rem;
+  color: #b3b3b3;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #888888;
+}
+
+.clear-search {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.search-results {
+  margin-top: 36px;
+}
+
+.search-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.search-results-heading h2 {
+  font-size: 1.35rem;
+}
+
+.search-results-heading span {
+  color: #a7a7a7;
+  font-size: 0.85rem;
+}
+
+.search-song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.search-song-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #181818;
+  border: 1px solid #282828;
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+  transition: background 0.2s;
+}
+
+.search-song-card:hover {
+  background: #282828;
+}
+
+.search-song-cover {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #333333;
+  flex-shrink: 0;
+}
+
+.search-song-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-song-info h3 {
+  font-size: 0.95rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-song-info p {
+  color: #b3b3b3;
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+.search-song-info span {
+  display: inline-block;
+  color: #1db954;
+  font-size: 0.7rem;
+  margin-top: 5px;
+}
+
+.search-play-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #1db954;
+  color: #000000;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.search-play-button:hover {
+  background: #1ed760;
+  transform: scale(1.05);
+}
+
+.search-empty-state {
+  text-align: center;
+  padding: 70px 20px;
+  color: #b3b3b3;
+}
+
+.search-empty-state > span {
+  font-size: 3rem;
+}
+
+.search-empty-state h3 {
+  color: #ffffff;
+  margin: 12px 0 8px;
+}
+
+@media (max-width: 600px) {
+  .search-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .search-song-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { songs } from "./data/songs";
 
 import Sidebar from "./components/Sidebar";
@@ -16,8 +16,20 @@ function App() {
   // Music player
   const [currentSong, setCurrentSong] = useState(null);
 
-  // Playlists
-  const [playlists, setPlaylists] = useState([]);
+  // Load saved playlists from localStorage
+  const [playlists, setPlaylists] = useState(() => {
+    try {
+      const savedPlaylists = localStorage.getItem("melo-playlists");
+      return savedPlaylists ? JSON.parse(savedPlaylists) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Save playlists whenever they change
+  useEffect(() => {
+    localStorage.setItem("melo-playlists", JSON.stringify(playlists));
+  }, [playlists]);
 
   // Select a song to play
   const handlePlay = (song) => {
@@ -100,20 +112,10 @@ function App() {
   const renderPage = () => {
     switch (activePage) {
       case "home":
-        return (
-          <Home
-            songs={songs}
-            onPlay={handlePlay}
-          />
-        );
+        return <Home songs={songs} onPlay={handlePlay} />;
 
       case "search":
-        return (
-          <Search
-            songs={songs}
-            onPlay={handlePlay}
-          />
-        );
+        return <Search songs={songs} onPlay={handlePlay} />;
 
       case "playlist":
         return (
@@ -128,12 +130,7 @@ function App() {
         );
 
       default:
-        return (
-          <Home
-            songs={songs}
-            onPlay={handlePlay}
-          />
-        );
+        return <Home songs={songs} onPlay={handlePlay} />;
     }
   };
 
