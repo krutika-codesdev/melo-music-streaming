@@ -1,0 +1,232 @@
+.home-page {
+  padding: 28px 32px 48px;
+  color: #f3f4f6;
+}
+
+.home-hero {
+  background: linear-gradient(135deg, #1b2430 0%, #14171c 100%);
+  border: 1px solid #262c36;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.home-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #1db954;
+  margin: 0 0 8px;
+}
+
+.home-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.home-subtitle {
+  margin: 0 0 20px;
+  color: #9ca3af;
+  font-size: 0.96rem;
+  max-width: 620px;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #2d333f;
+  background-color: #181c22;
+  color: #d1d5db;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: #1db954;
+  color: #ffffff;
+}
+
+.pill-btn.active {
+  background-color: #1db954;
+  border-color: #1db954;
+  color: #0b0f13;
+  font-weight: 600;
+}
+
+.home-section {
+  margin-bottom: 34px;
+}
+
+.section-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: #ffffff;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 18px;
+}
+
+.song-card,
+.collection-card,
+.artist-card {
+  background-color: #16191f;
+  border: 1px solid #232832;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.song-card:hover,
+.collection-card:hover,
+.artist-card:hover {
+  transform: translateY(-4px);
+  background-color: #1d222b;
+  border-color: #323946;
+}
+
+.song-cover-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.song-cover,
+.collection-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  background-color: #232832;
+}
+
+.collection-cover {
+  margin-bottom: 12px;
+}
+
+.artist-card {
+  text-align: center;
+}
+
+.artist-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  display: block;
+  background-color: #232832;
+}
+
+.cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  color: #1db954;
+  font-size: 2.2rem;
+  font-weight: 700;
+  border: 1px solid #2b3240;
+}
+
+.play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: #1db954;
+  color: #0b0f13;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.play-badge:hover {
+  transform: scale(1.08);
+  background-color: #1ed760;
+}
+
+.song-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  font-size: 0.84rem;
+  color: #9ca3af;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collection-play-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #2e3542;
+  background-color: #20252e;
+  color: #e5e7eb;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.collection-play-btn:hover {
+  background-color: #1db954;
+  border-color: #1db954;
+  color: #0b0f13;
+}
+
+.empty-state {
+  color: #9ca3af;
+  padding: 24px 0;
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    padding: 18px 16px 36px;
+  }
+
+  .home-hero {
+    padding: 20px;
+  }
+
+  .home-title {
+    font-size: 1.5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+}
