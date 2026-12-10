@@ -1,0 +1,1 @@
+export default function Playlist() { return <h1>Your Playlists</h1>; }
