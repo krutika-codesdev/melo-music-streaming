@@ -5,8 +5,8 @@ export const songs = [
     artist: "Ed Sheeran",
     album: "Divide",
     genre: "Pop",
-    cover: "/covers/perfect.jpg",
-    audio: "/audio/perfect.mp3"
+    cover: "/covers/perfect.jpeg",
+    audio: "/audio/perfect.mpeg"
   },
   {
     id: 2,
@@ -14,8 +14,8 @@ export const songs = [
     artist: "One Direction",
     album: "Four",
     genre: "Pop",
-    cover: "/covers/night-changes.jpg",
-    audio: "/audio/night-changes.mp3"
+    cover: "/covers/night-changes.jpeg",
+    audio: "/audio/night-changes.mpeg"
   },
   {
     id: 3,
@@ -23,8 +23,8 @@ export const songs = [
     artist: "Avicii",
     album: "Stories",
     genre: "Electronic",
-    cover: "/covers/the-nights.jpg",
-    audio: "/audio/the-nights.mp3"
+    cover: "/covers/the-nights.jpeg",
+    audio: "/audio/the-nights.mpeg"
   },
   {
     id: 4,
@@ -32,8 +32,8 @@ export const songs = [
     artist: "Stephen Sanchez",
     album: "Easy On My Eyes",
     genre: "Romantic",
-    cover: "/covers/until-i-found-you.jpg",
-    audio: "/audio/until-i-found-you.mp3"
+    cover: "/covers/until-i-found-you.jpeg",
+    audio: "/audio/until-i-found-you.mpeg"
   },
   {
     id: 5,
@@ -41,7 +41,7 @@ export const songs = [
     artist: "JVKE",
     album: "this is what ____ feels like",
     genre: "Pop",
-    cover: "/covers/golden-hour.jpg",
-    audio: "/audio/golden-hour.mp3"
+    cover: "/covers/golden-hour.jpeg",
+    audio: "/audio/golden-hour.mpeg"
   }
 ];
